@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════
+   TaskPro — Tailwind v4 Theme & Base
+   ═══════════════════════════════════════════ */
+
+@theme {
+  --color-primary:       #6366f1;
+  --color-primary-dark:  #4f46e5;
+  --color-success:       #22c55e;
+  --color-warning:       #f59e0b;
+  --color-danger:        #ef4444;
+  --color-info:          #3b82f6;
+
+  --color-bg:            #f5f6fa;
+  --color-bg-elevated:   #eef0f6;
+  --color-card:          #ffffff;
+  --color-sidebar:       #ffffff;
+  --color-border-custom: #e5e7eb;
+
+  --color-text-primary:   #1e1e2d;
+  --color-text-secondary: #4b5563;
+  --color-text-muted:     #9ca3af;
+
+  --color-danger-bg: rgba(239, 68, 68, 0.08);
+}
+
+/* ── Keep CSS variables for datepicker & third-party overrides ── */
+:root {
+  --primary:       #6366f1;
+  --primary-dark:  #4f46e5;
+  --success:       #22c55e;
+  --warning:       #f59e0b;
+  --danger:        #ef4444;
+  --info:          #3b82f6;
+  --bg:            #f5f6fa;
+  --bg-elevated:   #eef0f6;
+  --card-bg:       #ffffff;
+  --sidebar-bg:    #ffffff;
+  --border:        #e5e7eb;
+  --text-primary:   #1e1e2d;
+  --text-secondary: #4b5563;
+  --text-muted:     #9ca3af;
+  --danger-bg: rgba(239, 68, 68, 0.08);
+  --radius:    14px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* ── Reset ── */
+@layer base {
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    line-height: 1.5;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  button { font-family: inherit; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-custom);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+}
+
+/* ── Keyframes ── */
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes confirm-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes confirm-slide {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes csSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes tl-dd-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── React DatePicker overrides ── */
+.react-datepicker {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  overflow: hidden;
+}
+.react-datepicker__header {
+  background: var(--primary) !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  padding: 16px 12px 10px !important;
+}
+.react-datepicker__current-month {
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  margin-bottom: 6px !important;
+}
+.react-datepicker__day-name {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  width: 36px !important;
+  line-height: 36px !important;
+}
+.react-datepicker__navigation { top: 14px !important; }
+.react-datepicker__navigation-icon::before { border-color: #fff !important; }
+.react-datepicker__month { margin: 8px !important; }
+.react-datepicker__day {
+  width: 36px !important;
+  line-height: 36px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  transition: all 0.15s ease !important;
+}
+.react-datepicker__day:hover {
+  background: rgba(99, 102, 241, 0.1) !important;
+  color: var(--primary) !important;
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background: var(--primary) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+.react-datepicker__day--selected:hover {
+  background: var(--primary-dark) !important;
+  color: #fff !important;
+}
+.react-datepicker__day--today {
+  font-weight: 700 !important;
+  color: var(--primary) !important;
+}
+.react-datepicker__day--today.react-datepicker__day--selected {
+  color: #fff !important;
+}
+.react-datepicker__day--disabled {
+  color: var(--text-muted) !important;
+  opacity: 0.4;
+}
+.react-datepicker__day--disabled:hover {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+}
+.react-datepicker__day--outside-month {
+  color: var(--text-muted) !important;
+  opacity: 0.35;
+}

@@ -43,7 +43,7 @@ const Register = () => {
           <Input
             label="Full Name"
             name="name"
-            placeholder="Viditha"
+            placeholder="Name"
             icon={<HiOutlineUser />}
             value={form.name}
             onChange={handleChange}

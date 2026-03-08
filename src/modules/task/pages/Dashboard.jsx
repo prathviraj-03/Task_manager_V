@@ -10,7 +10,6 @@ import {
   HiOutlineCalendar,
 } from 'react-icons/hi';
 import Navbar from '../../../components/layout/Navbar';
-import Button from '../../../components/common/Button';
 import Modal from '../../../components/common/Modal';
 import StatsCard from '../../stats/components/StatsCard';
 import TaskForm from '../components/TaskForm';

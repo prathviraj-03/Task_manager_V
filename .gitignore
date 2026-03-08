@@ -27,3 +27,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+./FRONTEND_LEARNING_GUIDE.md

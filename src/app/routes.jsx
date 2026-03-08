@@ -1,5 +1,7 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from '../components/layout/ProtectedRoute';
+import Loader from '../components/common/Loader';
 
 /* Layouts */
 import AppLayout from './AppLayout';
@@ -8,14 +10,15 @@ import AppLayout from './AppLayout';
 import Login from '../modules/auth/pages/Login';
 import Register from '../modules/auth/pages/Register';
 
-/* Protected pages */
-import Dashboard from '../modules/task/pages/Dashboard';
-import TasksPage from '../modules/task/pages/TasksPage';
-import StatsPage from '../modules/stats/pages/StatsPage';
-import AdminDashboard from '../modules/admin/pages/AdminDashboard';
+/* Protected pages — lazy loaded */
+const Dashboard      = lazy(() => import('../modules/task/pages/Dashboard'));
+const TasksPage      = lazy(() => import('../modules/task/pages/TasksPage'));
+const StatsPage      = lazy(() => import('../modules/stats/pages/StatsPage'));
+const AdminDashboard = lazy(() => import('../modules/admin/pages/AdminDashboard'));
 
 const AppRoutes = () => (
-  <Routes>
+  <Suspense fallback={<Loader />}>
+  <Routes> 
     {/* Public */}
     <Route path="/login" element={<Login />} />
     <Route path="/register" element={<Register />} />
@@ -54,6 +57,7 @@ const AppRoutes = () => (
     {/* Catch-all */}
     <Route path="*" element={<Navigate to="/dashboard" replace />} />
   </Routes>
+  </Suspense>
 );
 
 export default AppRoutes;

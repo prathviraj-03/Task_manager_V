@@ -166,15 +166,15 @@ const TasksPage = () => {
             <p className="text-sm text-text-muted m-0">Try adjusting your filters or create a new task.</p>
           </div>
         ) : (
-          <div className="bg-card border border-border-custom rounded-2xl overflow-hidden">
+          <div className="bg-card border border-border-custom rounded-2xl">
             <table className="w-full border-collapse max-[900px]:block max-[900px]:[&_thead]:hidden max-[900px]:[&_tbody]:block">
               <thead className="max-[900px]:hidden">
                 <tr>
-                  <th className="text-left py-3.5 px-5 text-xs font-bold uppercase tracking-[0.5px] text-text-muted bg-bg-elevated border-b border-border-custom">Task</th>
+                  <th className="text-left py-3.5 px-5 text-xs font-bold uppercase tracking-[0.5px] text-text-muted bg-bg-elevated border-b border-border-custom rounded-tl-2xl">Task</th>
                   <th className="text-left py-3.5 px-5 text-xs font-bold uppercase tracking-[0.5px] text-text-muted bg-bg-elevated border-b border-border-custom">Priority</th>
                   <th className="text-left py-3.5 px-5 text-xs font-bold uppercase tracking-[0.5px] text-text-muted bg-bg-elevated border-b border-border-custom">Due Date</th>
                   <th className="text-left py-3.5 px-5 text-xs font-bold uppercase tracking-[0.5px] text-text-muted bg-bg-elevated border-b border-border-custom">Status</th>
-                  <th className="text-center py-3.5 px-5 text-xs font-bold uppercase tracking-[0.5px] text-text-muted bg-bg-elevated border-b border-border-custom w-[100px]">Actions</th>
+                  <th className="text-center py-3.5 px-5 text-xs font-bold uppercase tracking-[0.5px] text-text-muted bg-bg-elevated border-b border-border-custom w-[100px] rounded-tr-2xl">Actions</th>
                 </tr>
               </thead>
               <tbody className="max-[900px]:block">

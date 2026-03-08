@@ -166,7 +166,8 @@
   font-weight: 700 !important;
   color: var(--primary) !important;
 }
-.react-datepicker__day--today.react-datepicker__day--selected {
+.react-datepicker__day--today.react-datepicker__day--selected,
+.react-datepicker__day--today.react-datepicker__day--keyboard-selected {
   color: #fff !important;
 }
 .react-datepicker__day--disabled {

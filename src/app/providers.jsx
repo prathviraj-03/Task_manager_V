@@ -3,7 +3,7 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '../modules/auth/context/AuthContext';
 
 const Providers = ({ children }) => (
-  <BrowserRouter>
+  <BrowserRouter> 
     <AuthProvider>
       {children}
       <Toaster

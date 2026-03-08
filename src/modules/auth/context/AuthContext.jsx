@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
       setUser(res.data.user);
-      toast.success(`Welcome back, ${res.data.user.name}!`);
+      toast.success(`Welcome!!, ${res.data.user.name}!`);
     }
     return res;
   };
